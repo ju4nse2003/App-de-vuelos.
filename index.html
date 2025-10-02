@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Vuelos - SENA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🛫 Control de Vuelos SENA</h1>
+
+  <section>
+    <h2>Cargar Programas de Vuelo</h2>
+    <input type="file" id="csv-programas" accept=".csv">
+  </section>
+
+  <section>
+    <h2>Registrar Vuelo</h2>
+    <label>Programa:</label>
+    <select id="sel-programa">
+      <option value="">-- Seleccionar Programa --</option>
+    </select>
+    
+    <label>Fecha:</label>
+    <input type="date" id="fecha-vuelo">
+    
+    <label>Hora:</label>
+    <input type="time" id="hora-vuelo">
+    
+    <label>Modelo Avión:</label>
+    <select id="sel-modelo">
+      <option value="">-- Seleccionar Modelo --</option>
+    </select>
+    
+    <label>Plazas Vacías:</label>
+    <input type="number" id="plazas-vacias" min="0" placeholder="0">
+    
+    <div>
+      <button id="btn-registrar">Registrar Vuelo</button>
+      <button id="btn-cancelar" style="display:none; background-color: #999;">Cancelar</button>
+      <button id="btn-limpiar" style="background-color: #c33;">Limpiar Todo</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vuelos Registrados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nro Vuelo</th>
+          <th>Línea Aérea</th>
+          <th>Ruta</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Modelo</th>
+          <th>Vacías</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="vuelos-body">
+        <tr><td colspan="8">Cargando...</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
